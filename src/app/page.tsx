@@ -11,6 +11,7 @@ type PotatoDish = {
   price: number;
 };
 
+// The main component for the Home page
 export default function Home() {
   const [dishes, setDishes] = useState<PotatoDish[]>([]);
   const [loading, setLoading] = useState(true);
