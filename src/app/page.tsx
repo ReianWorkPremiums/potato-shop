@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 
 // Define the type for a single potato dish
 type PotatoDish = {
@@ -55,20 +56,19 @@ export default function Home() {
         {!loading && !error && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
             {dishes.map((dish) => (
-              <div
-                key={dish.id}
-                className="bg-white rounded-xl shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300 ease-in-out"
-              >
-                <div className="p-5">
-                  <h2 className="text-2xl font-bold text-gray-800 mb-2">
-                    {dish.name}
-                  </h2>
-                  <p className="text-gray-600 mb-4">{dish.description}</p>
-                  <p className="text-xl font-extrabold text-yellow-700">
-                    ${dish.price.toFixed(2)}
-                  </p>
+              <Link href={`/dishes/${dish.id}`} key={dish.id}>
+                <div className="bg-white rounded-xl shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300 ease-in-out h-full border-2 border-yellow-600">
+                  <div className="p-5">
+                    <h2 className="text-2xl font-bold text-gray-800 mb-2">
+                      {dish.name}
+                    </h2>
+                    <p className="text-gray-600 mb-4">{dish.description}</p>
+                    <p className="text-xl font-extrabold text-yellow-700">
+                      ${dish.price.toFixed(2)}
+                    </p>
+                  </div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         )}
