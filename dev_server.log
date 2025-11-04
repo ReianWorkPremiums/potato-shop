@@ -1,3 +1,5 @@
 
 > app@0.1.0 dev
-> next dev
+> next dev --port 5000
+
+[?25h
